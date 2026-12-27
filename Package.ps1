@@ -13,10 +13,12 @@ $localHarmony = Join-Path $PSScriptRoot 'Mods\BetterBack\0Harmony.dll'
 if ($localHarmony -ne $harmony) { Copy-Item -LiteralPath $harmony -Destination $localHarmony }
 & "$PSScriptRoot\ModLoader\Manage.ps1" Build -BuildReferences $managed
 & "$PSScriptRoot\Mods\BetterBack\Build.ps1" -BuildReferences $managed
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /reference:System.Web.Extensions.dll "/out:$PSScriptRoot\ModLoader\ModManager.exe" "$PSScriptRoot\ModLoader\ModManager.cs"
+if ($LASTEXITCODE -ne 0) { throw 'ModManager build failed.' }
 
 # Only ship these files. Neither the game directory nor local backups are archived.
 $files = @(
-    'ModLoader/Install.cmd', 'ModLoader/Uninstall.cmd', 'ModLoader/Manage.ps1',
+    'ModLoader/ModManager.exe',
     'ModLoader/README.txt', 'ModLoader/SchoolDaysMods.dll',
     'Mods/README.txt', 'Mods/BetterBack/mod.json', 'Mods/BetterBack/BetterBack.dll',
     'Mods/BetterBack/0Harmony.dll', 'Mods/BetterBack/LICENSE'
@@ -24,7 +26,7 @@ $files = @(
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $out = Join-Path $PSScriptRoot 'dist'
 [IO.Directory]::CreateDirectory($out) | Out-Null
-$name = 'School-Days-Remastered-Mods-v1.0.0.zip'
+$name = 'School-Days-Remastered-Mods-v1.0.1.zip'
 $zipPath = Join-Path $out $name
 if (Test-Path -LiteralPath $zipPath) { throw 'Move the existing release ZIP out of dist before rebuilding.' }
 $zip = [IO.Compression.ZipFile]::Open($zipPath, 'Create')

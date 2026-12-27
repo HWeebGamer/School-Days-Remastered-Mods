@@ -2,16 +2,18 @@
 
 An unofficial Windows mod loader for School Days Remastered, bundled with **BetterBack**. Use the game's existing Back button to replay a scene or retrace a route.
 
-**[Download the install ZIP](https://github.com/HWeebGamer/School-Days-Remastered-Mods/releases/download/v1.0.0/School-Days-Remastered-Mods-v1.0.0.zip)** · [Release notes and SHA-256 checksum](https://github.com/HWeebGamer/School-Days-Remastered-Mods/releases/tag/v1.0.0)
+**[Download the install ZIP](https://github.com/HWeebGamer/School-Days-Remastered-Mods/releases/download/v1.0.1/School-Days-Remastered-Mods-v1.0.1.zip)** · [Release notes and SHA-256 checksum](https://github.com/HWeebGamer/School-Days-Remastered-Mods/releases/tag/v1.0.1)
 
 ## Install
 
+**If v1.0.0 stopped with "running scripts is disabled"** extract v1.0.1 over the failed install and use ModManager.exe. Ignore the old .cmd files. No execution policy change is needed. If v1.0.0 already works, you can keep it. Uninstall working versions with their matching installer before upgrading.
+
 1. Close the game and download the release ZIP above. GitHub's source archives require a build.
 2. Extract both folders beside `School Days.exe`. You should see `ModLoader`, `Mods`, and `School Days_Data` side by side.
-3. Double-click `ModLoader\Install.cmd`. Wait for the success message.
+3. Double-click `ModLoader\ModManager.exe` and press **I**. Wait for the success message.
 4. Launch the game normally. Check `ModLoader\Latest.log` for `Loaded: BetterBack`.
 
-The release includes the compiled loader, BetterBack and Harmony. It requires your own Windows Unity Mono installation of the game. Tested with Unity **2022.3.62f2**. Other builds may differ. If a script is blocked, see the [installer notes](ModLoader/README.txt).
+The release includes the compiled loader, BetterBack and Harmony. It requires your own Windows Unity Mono installation of the game. Tested with Unity **2022.3.62f2**. Other builds may differ. The installer uses .NET Framework 4.x and needs no PowerShell scripts. [Installer notes](ModLoader/README.txt).
 
 ## Using BetterBack
 
@@ -29,7 +31,7 @@ BetterBack remembers up to 128 previous scene starts in memory. Loading a save o
 ## Disable or remove
 
 - **Disable BetterBack** by closing the game and moving `Mods\BetterBack` outside `Mods`. Move it back to re-enable it. You can also set `"enabled": false` in its `mod.json`.
-- **Remove the loader** by closing the game and running `ModLoader\Uninstall.cmd`. This restores the original Unity startup lists and removes the installed loader DLL. The two extracted folders remain for you to keep or remove.
+- **Remove the loader** by closing the game and running `ModLoader\ModManager.exe` and pressing **U**. This restores the original Unity startup lists and removes the installed loader DLL. The two extracted folders remain for you to keep or remove.
 
 The installer backs up `ScriptingAssemblies.json` and `RuntimeInitializeOnLoads.json` in `ModLoader\Original` before registering the loader in `School Days_Data\Managed`. Keep that backup and uninstall before updating the game. Removing a mod cannot undo saves or progress recorded during play.
 

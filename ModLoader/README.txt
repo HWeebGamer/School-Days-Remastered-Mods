@@ -1,15 +1,13 @@
-School Days Remastered Mods 1.0.0 for Windows
+School Days Remastered Mods 1.0.1 for Windows
 
 1. Close School Days and keep a manual save before trying a new route.
 2. Extract both ModLoader and Mods into the folder containing School Days.exe.
-3. Open ModLoader and double-click Install.cmd. Wait for the success message.
+3. Open ModLoader and double-click ModManager.exe. Press I to install. Wait for the success message.
 4. Launch School Days.exe normally. Check ModLoader\Latest.log for "Loaded: BetterBack".
 
-If Windows blocks a downloaded script, verify the ZIP checksum and review
-the scripts before trusting them. If needed, run the following from a
-PowerShell 7 window in the game directory, subject to your machine's policy.
-
-  .\ModLoader\Manage.ps1 Install
+If the old installer reported that scripts are disabled, extract this ZIP
+over the failed installation. Use ModManager.exe and ignore old .cmd files.
+This version uses .NET Framework 4.x and needs no PowerShell scripts.
 
 The first Back press restarts your current scene. After the fade, each
 further press steps back one scene. Choices appear during normal playback.
@@ -19,10 +17,7 @@ To disable only BetterBack, close the game and move Mods\BetterBack outside
 Mods. Put it back to enable it. Changes take effect on the next launch.
 Only install mods you trust. Each DLL runs with your game's permissions.
 
-To remove the loader, close the game and run ModLoader\Uninstall.cmd or
-use the command below from the game directory in PowerShell 7.
-
-  .\ModLoader\Manage.ps1 Remove
+To remove the loader, close the game, run ModLoader\ModManager.exe and press U.
 
 The installer backs up ScriptingAssemblies.json and RuntimeInitializeOnLoads.json
 in ModLoader\Original. It registers SchoolDaysMods.dll in those startup lists
