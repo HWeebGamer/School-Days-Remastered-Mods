@@ -1,0 +1,8 @@
+*.dll
+*.pdb
+*.log
+*.zip
+*.sha256
+ModLoader/Original/
+School Days_Data/
+dist/
